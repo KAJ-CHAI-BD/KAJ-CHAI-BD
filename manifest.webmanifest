@@ -1,0 +1,17 @@
+{
+  "name": "KAJ CHAI BD",
+  "short_name": "KAJ CHAI BD",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7fbf8",
+  "theme_color": "#16834a",
+  "description": "Find and connect with local workers",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
