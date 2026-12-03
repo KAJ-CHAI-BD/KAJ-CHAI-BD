@@ -18,7 +18,7 @@ I am building **KAJ CHAI BD WORKER Marketplace** — a platform focused on conne
 - **Phone (BD):** [+8801352579757](tel:+8801352579757)
 - **Phone / WhatsApp (MY):** [+601112917644](tel:+601112917644) · [WhatsApp](https://wa.me/601112917644)
 - **Email:** [anamulrayhan999@gmail.com](mailto:anamulrayhan999@gmail.com)
-- **Email:** [anamulrayhan999@gmail.com](mailto:anamulrayhan999@gmail.com)
+  
 
 <!--
 **KAJ-CHAI-BD/KAJ-CHAI-BD** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
