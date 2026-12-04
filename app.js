@@ -1,1 +1,86 @@
-const KEY="kajchai_workers_v1";const seed=[{id:1,name:"মোঃ রহিম",category:"রাজমিস্ত্রি",area:"মিরপুর",daily:1200,hourly:150,phone:"01700000001",experience:"৬ বছর",bio:"বাড়ি নির্মাণ ও টাইলসের কাজে অভিজ্ঞ।",consent:true,status:"approved",availability:"Available"},{id:2,name:"সুমন মিয়া",category:"ইলেকট্রিশিয়ান",area:"উত্তরা",daily:1400,hourly:180,phone:"01700000002",experience:"৪ বছর",bio:"বাসা ও দোকানের বৈদ্যুতিক কাজ করি।",consent:true,status:"approved",availability:"Available"}];let workers=JSON.parse(localStorage.getItem(KEY)||"null")||seed;const $=s=>document.querySelector(s);const save=()=>localStorage.setItem(KEY,JSON.stringify(workers));function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2600)}function render(){const q=$("#search").value.toLowerCase(),cat=$("#category").value,area=$("#area").value,av=$("#availability").value;const list=workers.filter(w=>w.status==="approved"&&[w.name,w.category,w.area].join(" ").toLowerCase().includes(q)&&(!cat||w.category===cat)&&(!area||w.area.includes(area))&&(!av||w.availability===av));$("#workerCount").textContent=workers.filter(w=>w.status==="approved").length;$("#workers").innerHTML=list.map(w=>`<article class="worker"><span class="pill">${w.availability}</span><h3>${esc(w.name)}</h3><p>${esc(w.category)} • ${esc(w.area)}<br>অভিজ্ঞতা: ${esc(w.experience||"উল্লেখ নেই")}</p><p>${esc(w.bio||"")}</p><div class="wage">৳${Number(w.daily).toLocaleString("en")} / দিন · ৳${Number(w.hourly).toLocaleString("en")} / ঘণ্টা</div>${w.consent?`<a href="tel:${esc(w.phone)}">Call ${esc(w.phone)}</a>`:"<small>ফোন নম্বর প্রকাশে সম্মতি নেই</small>"}</article>`).join("");$("#empty").hidden=list.length>0;renderPending()}function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function renderPending(){const pending=workers.filter(w=>w.status==="pending");$("#pending").innerHTML=pending.length?pending.map(w=>`<div class="pending-item"><div><b>${esc(w.name)}</b><div class="muted">${esc(w.category)} • ${esc(w.area)}</div></div><div><button onclick="approve(${w.id})">Approve</button> <button class="reject" onclick="rejectWorker(${w.id})">Reject</button></div></div>`).join(""):"<p class='muted'>কোনো অপেক্ষমাণ প্রোফাইল নেই।</p>"}window.approve=id=>{workers=workers.map(w=>w.id===id?{...w,status:"approved"}:w);save();render();toast("প্রোফাইল অনুমোদিত (এই ডেমোতে)")};window.rejectWorker=id=>{workers=workers.filter(w=>w.id!==id);save();render();toast("প্রোফাইল সরানো হয়েছে")};$("#workerForm").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));workers.push({...d,id:Date.now(),status:"pending",availability:"Available"});save();e.target.reset();render();toast("প্রোফাইল জমা হয়েছে। Admin approval প্রয়োজন।");$("#admin").scrollIntoView({behavior:"smooth"})});["search","category","area","availability"].forEach(id=>$("#"+id).addEventListener("input",render));$("#langBtn").addEventListener("click",()=>toast("বাংলা / English ভাষা পরিবর্তন শিগগির যোগ হবে।"));render();let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#installBtn").hidden=false});$("#installBtn").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else toast("Chrome menu থেকে Install app নির্বাচন করুন")});if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+const $ = (s) => document.querySelector(s);
+
+function toast(t) {
+  const x = $("#toast");
+  if (!x) return;
+  x.textContent = t;
+  x.classList.add("show");
+  setTimeout(() => x.classList.remove("show"), 2600);
+}
+
+function applyWorkerFilters() {
+  const listArea = $("#workers");
+  const countEl = $("#workerCount");
+  const emptyEl = $("#empty");
+  if (!listArea) return;
+
+  const cards = Array.from(listArea.querySelectorAll(".worker-card"));
+  const q = ($("#search")?.value || "").trim().toLowerCase();
+  const cat = ($("#category")?.value || "").trim();
+  const area = ($("#area")?.value || "").trim().toLowerCase();
+  const av = ($("#availability")?.value || "").trim().toLowerCase();
+
+  let visibleCount = 0;
+
+  cards.forEach((card) => {
+    const text = card.textContent.toLowerCase();
+    const matchesSearch = !q || text.includes(q);
+    const matchesCat = !cat || text.includes(cat.toLowerCase());
+    const matchesArea = !area || text.includes(area);
+    const matchesAv = !av || text.includes(av);
+
+    const show = matchesSearch && matchesCat && matchesArea && matchesAv;
+    card.style.display = show ? "" : "none";
+    if (show) visibleCount += 1;
+  });
+
+  if (countEl) countEl.textContent = String(visibleCount);
+  if (emptyEl) emptyEl.hidden = visibleCount > 0;
+}
+
+["search", "category", "area", "availability"].forEach((id) => {
+  const el = $("#" + id);
+  if (el) {
+    el.addEventListener("input", applyWorkerFilters);
+    el.addEventListener("change", applyWorkerFilters);
+  }
+});
+
+const workersContainer = $("#workers");
+if (workersContainer) {
+  const observer = new MutationObserver(() => {
+    applyWorkerFilters();
+  });
+  observer.observe(workersContainer, { childList: true });
+}
+
+const langBtn = $("#langBtn");
+if (langBtn) {
+  langBtn.addEventListener("click", () => {
+    toast("বাংলা / English ভাষা পরিবর্তন শিগগির যোগ হবে।");
+  });
+}
+
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const installBtn = $("#installBtn");
+  if (installBtn) installBtn.hidden = false;
+});
+
+const installBtn = $("#installBtn");
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    } else {
+      toast("Chrome menu থেকে Install app নির্বাচন করুন");
+    }
+  });
+}
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
