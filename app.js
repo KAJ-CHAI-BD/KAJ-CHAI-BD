@@ -16,7 +16,7 @@ function applyWorkerFilters() {
 
   const cards = Array.from(listArea.querySelectorAll(".worker-card"));
   const q = ($("#search")?.value || "").trim().toLowerCase();
-  const cat = ($("#category")?.value || "").trim();
+  const cat = ($("#category")?.value || "").trim().toLowerCase();
   const area = ($("#area")?.value || "").trim().toLowerCase();
   const av = ($("#availability")?.value || "").trim().toLowerCase();
 
@@ -25,7 +25,7 @@ function applyWorkerFilters() {
   cards.forEach((card) => {
     const text = card.textContent.toLowerCase();
     const matchesSearch = !q || text.includes(q);
-    const matchesCat = !cat || text.includes(cat.toLowerCase());
+    const matchesCat = !cat || text.includes(cat);
     const matchesArea = !area || text.includes(area);
     const matchesAv = !av || text.includes(av);
 
@@ -34,8 +34,12 @@ function applyWorkerFilters() {
     if (show) visibleCount += 1;
   });
 
-  if (countEl) countEl.textContent = String(visibleCount);
-  if (emptyEl) emptyEl.hidden = visibleCount > 0;
+  if (countEl && cards.length > 0) {
+    countEl.textContent = String(visibleCount);
+  }
+  if (emptyEl) {
+    emptyEl.hidden = visibleCount > 0;
+  }
 }
 
 ["search", "category", "area", "availability"].forEach((id) => {
