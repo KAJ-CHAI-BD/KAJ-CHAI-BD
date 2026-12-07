@@ -33,7 +33,41 @@
     measurementId: "G-0LWJSVMB6D"
   };
 
-  const app = initializeApp
+  const app = initializeApp (firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ADMIN_EMAIL = "anamulrayhan999@gmail.com";
+
+window.firebaseAuth = {}
+  signInWithEmailAndPassword: (email, password) =>
+    signInWithEmailAndPassword(auth, email, password),
+  signOut: () => signOut(auth),
+  onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
+  get currentUser() {
+    return auth.currentUser;
+  }
+};
+
+window.firebaseDb = {
+  collection: (colName) => ({
+    where: (field, op, value) => ({
+      get: async () => {
+        const q = query(collection(db, colName), where(field, op, value));
+        const snapshot = await getDocs(q);
+        return {
+          empty: snapshot.empty,
+          forEach: (fn) => snapshot.forEach(fn)
+        };
+      }
+    }),
+    doc: (docId) => ({
+      update: (data) => updateDoc(doc(db, colName, docId), data),
+      delete: () => deleteDoc(doc(db, colName, docId))
+    })
+  })
+};
+
+window.dispatchEvent(new Event("firebase-ready"));
   const auth = getAuth(app);
   const db = getFirestore(app);
   const ADMIN_EMAIL = "anamulrayhan999@gmail.com";
