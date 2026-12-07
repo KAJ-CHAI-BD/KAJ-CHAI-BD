@@ -20,8 +20,24 @@
 <div id="toast" role="status" class="toast"></div><script src="app.js"></script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import { getFirestore, collection, addDoc, query, where, getDocs, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    query,
+    where,
+    getDocs,
+    doc,
+    updateDoc,
+    deleteDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAL9vs2L2pl7PJEWgsoaEeaQlDhItucM1Y",
@@ -33,109 +49,11 @@
     measurementId: "G-0LWJSVMB6D"
   };
 
-  const app = initializeApp (firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const ADMIN_EMAIL = "anamulrayhan999@gmail.com";
-
-window.firebaseAuth = {}
-  signInWithEmailAndPassword: (email, password) =>
-    signInWithEmailAndPassword(auth, email, password),
-  signOut: () => signOut(auth),
-  onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
-  get currentUser() {
-    return auth.currentUser;
-  }
-};
-
-window.firebaseDb = {
-  collection: (colName) => ({
-    where: (field, op, value) => ({
-      get: async () => {
-        const q = query(collection(db, colName), where(field, op, value));
-        const snapshot = await getDocs(q);
-        return {
-          empty: snapshot.empty,
-          forEach: (fn) => snapshot.forEach(fn)
-        };
-      }
-    }),
-    doc: (docId) => ({
-      update: (data) => updateDoc(doc(db, colName, docId), data),
-      delete: () => deleteDoc(doc(db, colName, docId))
-    })
-  })
-};
-
-window.dispatchEvent(new Event("firebase-ready"));
+  const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
   const ADMIN_EMAIL = "anamulrayhan999@gmail.com";
 
-  function setupAdminUI(){}
-  
-window.firebaseAuth = {
-  signInWithEmailAndPassword: (email, password) =>
-    signInWithEmailAndPassword(auth, email, password),
-  signOut: () => signOut(auth),
-  onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
-  get currentUser() {
-    return auth.currentUser;
-  }
-};
-
-window.firebaseDb = {
-  collection: (colName) => ({
-    where: (field, op, value) => ({
-      get: async () => {
-        const q = query(collection(db, colName), where(field, op, value));
-        const snapshot = await getDocs(q);
-        return {
-          empty: snapshot.empty,
-          forEach: (fn) => snapshot.forEach(fn)
-        };
-      }
-    }),
-    doc: (docId) => ({
-      update: (data) => updateDoc(doc(db, colName, docId), data),
-      delete: () => deleteDoc(doc(db, colName, docId))
-    })
-  })
-};
-
-window.dispatchEvent(new Event("firebase-ready"));
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import {
-    getFirestore,
-    collection,
-    query,
-    where,
-    getDocs,
-    doc,
-    updateDoc,
-    deleteDoc
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  // আপনার KAJ CHAI BD প্রজেক্টের Firebase Config বসান
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "kaj-chai-bd.firebaseapp.com",
-    projectId: "kaj-chai-bd",
-    storageBucket: "kaj-chai-bd.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  // app.js-এর সাথে সামঞ্জস্যপূর্ণ Auth হেল্পার
   window.firebaseAuth = {
     signInWithEmailAndPassword: (email, password) =>
       signInWithEmailAndPassword(auth, email, password),
@@ -146,7 +64,6 @@ window.dispatchEvent(new Event("firebase-ready"));
     }
   };
 
-  // app.js-এর সাথে সামঞ্জস্যপূর্ণ Firestore হেল্পার
   window.firebaseDb = {
     collection: (colName) => ({
       where: (field, op, value) => ({
@@ -167,14 +84,16 @@ window.dispatchEvent(new Event("firebase-ready"));
   };
 
   window.dispatchEvent(new Event("firebase-ready"));
-</script> 
+
+  function setupAdminUI() {
     const adminSection = document.getElementById("admin");
     const adminContainer = adminSection || document.body;
 
     if (!document.getElementById("firebase-admin-box")) {
       const box = document.createElement("div");
       box.id = "firebase-admin-box";
-      box.style.cssText = "margin-top: 16px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px;";
+      box.style.cssText =
+        "margin-top: 16px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px;";
       box.innerHTML = `
         <div id="fb-login-view">
           <p style="margin-bottom: 10px; font-weight: 600;">Firebase Admin Login</p>
@@ -200,71 +119,88 @@ window.dispatchEvent(new Event("firebase-ready"));
     const logoutBtn = document.getElementById("fb-admin-logout-btn");
     const msgEl = document.getElementById("fb-admin-msg");
 
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      msgEl.textContent = "";
-      const email = document.getElementById("fb-admin-email").value.trim();
-      const password = document.getElementById("fb-admin-password").value;
-      const btn = document.getElementById("fb-admin-login-btn");
-      btn.disabled = true;
-      btn.textContent = "Logging in...";
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        loginForm.reset();
-      } catch (err) {
-        console.error("Login error:", err);
-        msgEl.textContent = "লগইন ব্যর্থ হয়েছে। ইমেইল ও পাসওয়ার্ড যাচাই করুন।";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Login";
-      }
-    });
+    if (loginForm && !loginForm.dataset.bound) {
+      loginForm.dataset.bound = "true";
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (msgEl) msgEl.textContent = "";
+        const email = document.getElementById("fb-admin-email").value.trim();
+        const password = document.getElementById("fb-admin-password").value;
+        const btn = document.getElementById("fb-admin-login-btn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Logging in...";
+        }
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          loginForm.reset();
+        } catch (err) {
+          console.error("Login error:", err);
+          if (msgEl) {
+            msgEl.textContent = "লগইন ব্যর্থ হয়েছে। ইমেইল ও পাসওয়ার্ড যাচাই করুন।";
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Login";
+          }
+        }
+      });
+    }
 
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-    });
+    if (logoutBtn && !logoutBtn.dataset.bound) {
+      logoutBtn.dataset.bound = "true";
+      logoutBtn.addEventListener("click", async () => {
+        await signOut(auth);
+      });
+    }
   }
 
   function setupWorkerForm() {
     const form = document.getElementById("workerForm");
-    if (!form) return;
+    if (!form || form.dataset.fbBound) return;
+    form.dataset.fbBound = "true";
 
-    form.addEventListener("submit", async (e) => {
-      const formData = new FormData(form);
-      const name = (formData.get("name") || "").toString().trim();
-      const skill = (formData.get("category") || "").toString().trim();
-      const area = (formData.get("area") || "").toString().trim();
-      const dailyRate = Number(formData.get("daily") || 0);
-      const hourlyRate = Number(formData.get("hourly") || 0);
-      const phone = (formData.get("phone") || "").toString().trim();
-      const experience = (formData.get("experience") || "").toString().trim();
-      const bio = (formData.get("bio") || "").toString().trim();
+    form.addEventListener(
+      "submit",
+      async (e) => {
+        const formData = new FormData(form);
+        const name = (formData.get("name") || "").toString().trim();
+        const skill = (formData.get("category") || "").toString().trim();
+        const area = (formData.get("area") || "").toString().trim();
+        const dailyRate = Number(formData.get("daily") || 0);
+        const hourlyRate = Number(formData.get("hourly") || 0);
+        const phone = (formData.get("phone") || "").toString().trim();
+        const experience = (formData.get("experience") || "").toString().trim();
+        const bio = (formData.get("bio") || "").toString().trim();
+        if (!name || !phone) return;
 
-      if (!name || !phone) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
+        e.preventDefault();
+        e.stopImmediatePropagation();
 
-      try {
-        await addDoc(collection(db, "workers"), {
-          name,
-          skill,
-          area,
-          dailyRate,
-          hourlyRate,
-          phone,
-          experience,
-          bio,
-          availability: "Available",
-          status: "pending",
-          createdAt: serverTimestamp()
-        });
-        alert("আপনার প্রোফাইল জমা হয়েছে। Admin অনুমোদনের পর তালিকায় দেখা যাবে।");
-        form.reset();
-      } catch (err) {
-        console.error("Submit error:", err);
-        alert("প্রোফাইল জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
-      }
-    }, true);
+        try {
+          await addDoc(collection(db, "workers"), {
+            name,
+            skill,
+            area,
+            dailyRate,
+            hourlyRate,
+            phone,
+            experience,
+            bio,
+            availability: "Available",
+            status: "pending",
+            createdAt: serverTimestamp()
+          });
+          alert("আপনার প্রোফাইল জমা হয়েছে। Admin অনুমোদনের পর তালিকায় দেখা যাবে।");
+          form.reset();
+        } catch (err) {
+          console.error("Submit error:", err);
+          alert("প্রোফাইল জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+        }
+      },
+      true
+    );
   }
 
   async function loadApprovedWorkers() {
@@ -287,13 +223,17 @@ window.dispatchEvent(new Event("firebase-ready"));
     }
 
     if (emptyEl) emptyEl.hidden = true;
-    listArea.innerHTML = approved.map((w) => `
-      <div class="worker-card" style="border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 10px;">
-        <strong>${w.name}</strong> — ${w.skill || ""} • ${w.area || ""}<br/>
-        <small>অভিজ্ঞতা: ${w.experience || ""} | ৳${w.dailyRate || 0}/দিন · ৳${w.hourlyRate || 0}/ঘণ্টা</small><br/>
-        <span>Call ${w.phone}</span>
-      </div>
-    `).join("");
+    listArea.innerHTML = approved
+      .map(
+        (w) => `
+          <div class="worker-card" style="border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 10px;">
+            <strong>${w.name}</strong> — ${w.skill || ""} • ${w.area || ""}<br/>
+            <small>অভিজ্ঞতা: ${w.experience || ""} | ৳${w.dailyRate || 0}/দিন · ৳${w.hourlyRate || 0}/ঘণ্টা</small><br/>
+            <span>Call ${w.phone}</span>
+          </div>
+        `
+      )
+      .join("");
   }
 
   async function loadPendingWorkers() {
@@ -313,7 +253,8 @@ window.dispatchEvent(new Event("firebase-ready"));
     snap.forEach((docSnap) => {
       const w = docSnap.data();
       const item = document.createElement("div");
-      item.style.cssText = "border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; margin-bottom: 8px;";
+      item.style.cssText =
+        "border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; margin-bottom: 8px;";
       item.innerHTML = `
         <strong>${w.name}</strong> (${w.phone}) — ${w.skill || ""} • ${w.area || ""}<br/>
         <div style="margin-top: 8px; display: flex; gap: 8px;">
@@ -361,6 +302,3 @@ window.dispatchEvent(new Event("firebase-ready"));
   setupWorkerForm();
   loadApprovedWorkers();
 </script>
-</body>
-</html>
- 
