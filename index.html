@@ -1,182 +1,470 @@
 <!doctype html>
 <html lang="bn">
 <head>
- <meta name="google-site-verification" content="WxSR2Kdo8BwTfo-OPGbniqFnqvkznC0T8wJZIh2z9VA" />
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#16834a"><meta name="description" content="KAJ CHAI BD — Find and connect with workers">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>KAJ CHAI BD</title><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KAJ CHAI BD — কাজ চাই বিডি | দক্ষ শ্রমিক ও কাজের খোঁজ</title>
+  <meta name="description" content="বাংলাদেশে দক্ষ শ্রমিক খুঁজুন অথবা আপনার কাজের প্রোফাইল জমা দিন। রাজমিস্ত্রি, ইলেকট্রিশিয়ান, প্লাম্বার, ড্রাইভার, ডেলিভারি ও আরও অনেক কাজ।" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<header class="top"><div class="brand"><div class="logo">ক</div><div><b>KAJ CHAI BD</b><small>কাজ খুঁজুন • শ্রমিক খুঁজুন</small></div></div><div class="top-actions"><button id="installBtn" class="ghost" hidden>Install App</button><button id="langBtn" class="ghost">বাংলা / EN</button></div></header>
-<main>
-<section class="hero"><div><span class="eyebrow">WORKER MARKETPLACE</span><h1>আপনার প্রয়োজনীয় শ্রমিক খুঁজুন সহজেই</h1><p>দক্ষ শ্রমিক খুঁজুন, মজুরি দেখুন এবং সরাসরি যোগাযোগ করুন।</p><div class="hero-actions"><a class="btn" href="#find">শ্রমিক খুঁজুন</a><a class="btn secondary" href="#join">শ্রমিক হিসেবে যোগ দিন</a></div></div><div class="hero-art"><div class="art-circle">কাজ<br><strong>চাই?</strong></div><div class="art-tag">Trusted profiles<br><b>Local workers</b></div></div></section>
-<section class="stats"><div><b id="workerCount">0</b><span>শ্রমিক প্রোফাইল</span></div><div><b>৬+</b><span>কাজের বিভাগ</span></div><div><b>২৪/৭</b><span>অনলাইন অনুসন্ধান</span></div></section>
-<section id="find" class="section"><div class="section-head"><div><span class="eyebrow">FIND WORKERS</span><h2>শ্রমিক খুঁজুন</h2></div><input id="search" placeholder="নাম, পেশা বা এলাকা লিখুন…"></div><div class="filters"><select id="category"><option value="">সব পেশা</option><option>রাজমিস্ত্রি</option><option>ইলেকট্রিশিয়ান</option><option>প্লাম্বার</option><option>পেইন্টার</option><option>কাঠমিস্ত্রি</option><option>ক্লিনার</option><option>ড্রাইভার</option></select><select id="area"><option value="">সব এলাকা</option><option>মিরপুর</option><option>উত্তরা</option><option>মোহাম্মদপুর</option><option>যাত্রাবাড়ী</option><option>বাড্ডা</option></select><select id="availability"><option value="">সব অবস্থা</option><option>Available</option><option>Busy</option></select></div><div id="workers" class="worker-grid"></div><p id="empty" class="empty" hidden>কোনো শ্রমিক পাওয়া যায়নি। প্রথমে নতুন প্রোফাইল যোগ করুন।</p></section>
-<section id="join" class="section join"><div><span class="eyebrow">JOIN OUR COMMUNITY</span><h2>আপনার শ্রমিক প্রোফাইল তৈরি করুন</h2><p>আপনার দক্ষতা ও মজুরি জানিয়ে নিয়োগদাতাদের সঙ্গে যোগাযোগের সুযোগ তৈরি করুন।</p></div>
-<form id="workerForm" class="form"><label>পূর্ণ নাম<input name="name" required placeholder="আপনার নাম"></label><label>পেশা<select name="category" required><option value="">পেশা নির্বাচন</option><option>রাজমিস্ত্রি</option><option>ইলেকট্রিশিয়ান</option><option>প্লাম্বার</option><option>পেইন্টার</option><option>কাঠমিস্ত্রি</option><option>ক্লিনার</option><option>ড্রাইভার</option></select></label><label>এলাকা<input name="area" required placeholder="যেমন: মিরপুর"></label><div class="two"><label>দৈনিক মজুরি (৳)<input name="daily" type="number" min="0" required></label><label>ঘণ্টাপ্রতি মজুরি (৳)<input name="hourly" type="number" min="0" required></label></div><div class="two"><label>ফোন নম্বর<input name="phone" type="tel" required placeholder="01XXXXXXXXX"></label><label>অভিজ্ঞতা<input name="experience" placeholder="যেমন: ৫ বছর"></label></div><label>সংক্ষিপ্ত পরিচিতি<textarea name="bio" rows="3" placeholder="আপনার কাজের অভিজ্ঞতা লিখুন"></textarea></label><label class="check"><input name="consent" type="checkbox" required> নিয়োগদাতাদের কাছে আমার ফোন নম্বর দেখাতে সম্মত আছি।</label><button class="btn" type="submit">প্রোফাইল জমা দিন</button><small class="muted">ডেমো: জমা দেওয়া প্রোফাইল Admin approval না হওয়া পর্যন্ত পাবলিক তালিকায় দেখা যাবে না।</small></form></section>
-<section id="admin" class="section admin"><div class="section-head"><div><span class="eyebrow">ADMIN PANEL</span><h2>অ্যাডমিন অনুমোদন</h2></div><span class="pill">Local demo only</span></div><p class="muted">এই ডেমোতে অনুমোদন আপনার এই ব্রাউজার/কম্পিউটারে সংরক্ষিত হবে। এটি নিরাপদ লাইভ Admin Login নয়।</p><div id="pending"></div></section>
-</main><footer><b>KAJ CHAI BD</b><span>বাংলাদেশ থেকে শুরু • ভবিষ্যতে আন্তর্জাতিক</span><small>© 2026 KAJ CHAI BD — Prototype</small></footer>
-<div id="toast" role="status" class="toast"></div><script src="app.js"></script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    query,
-    where,
-    getDocs,
-    doc,
-    updateDoc,
-    deleteDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="KAJ CHAI BD Home">
+        <img src="icon.svg" alt="KAJ CHAI BD Logo" width="36" height="36" />
+        <div>
+          <div class="brand-title">KAJ CHAI BD</div>
+          <div class="brand-sub">কাজ চাই বিডি • দক্ষ কর্মী ও কাজের প্ল্যাটফর্ম</div>
+        </div>
+      </a>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAL9vs2L2pl7PJEWgsoaEeaQlDhItucM1Y",
-    authDomain: "kaj-chai-bd.firebaseapp.com",
-    projectId: "kaj-chai-bd",
-    storageBucket: "kaj-chai-bd.firebasestorage.app",
-    messagingSenderId: "667915897826",
-    appId: "1:667915897826:web:f50436b7804d45d76247bb",
-    measurementId: "G-0LWJSVMB6D"
-  };
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="#find">কর্মী খুঁজুন</a>
+        <a href="#join">প্রোফাইল জমা দিন</a>
+        <a href="#admin">অ্যাডমিন</a>
+        <button id="langBtn" class="btn btn-ghost" type="button">বাংলা / EN</button>
+        <button id="installBtn" class="btn btn-primary" type="button" hidden>Install App</button>
+      </nav>
+    </div>
+  </header>
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const ADMIN_EMAIL = "anamulrayhan999@gmail.com";
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="badge">বাংলাদেশ • Verified Worker Directory</span>
+        <h1>হাতের কাছেই বিশ্বস্ত ও দক্ষ কর্মী খুঁজুন</h1>
+        <p>
+          বাড়ি বা অফিসের কাজ, মেরামত, ডেলিভারি, ড্রাইভিং কিংবা দৈনিক ও ঘণ্টাভিত্তিক কাজের জন্য নির্ভরযোগ্য কর্মী খুঁজুন।
+          আপনি নিজেও একজন দক্ষ কর্মী হলে বিনামূল্যে আপনার প্রোফাইল জমা দিন।
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#find">এখনই কর্মী খুঁজুন</a>
+          <a class="btn btn-outline" href="#join">নিজের প্রোফাইল দিন</a>
+        </div>
+      </div>
 
-  window.firebaseAuth = {
-    signInWithEmailAndPassword: (email, password) =>
-      signInWithEmailAndPassword(auth, email, password),
-    signOut: () => signOut(auth),
-    onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
-    get currentUser() {
-      return auth.currentUser;
-    }
-  };
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div id="workerCount" class="stat-num">0</div>
+          <div class="stat-label">অনুমোদিত কর্মী</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">সরাসরি যোগাযোগ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">BD</div>
+          <div class="stat-label">সারা দেশে সেবা</div>
+        </div>
+      </div>
+    </section>
 
-  window.firebaseDb = {
-    collection: (colName) => ({
-      where: (field, op, value) => ({
-        get: async () => {
-          const q = query(collection(db, colName), where(field, op, value));
-          const snapshot = await getDocs(q);
-          return {
-            empty: snapshot.empty,
-            forEach: (fn) => snapshot.forEach(fn)
-          };
-        }
-      }),
-      doc: (docId) => ({
-        update: (data) => updateDoc(doc(db, colName, docId), data),
-        delete: () => deleteDoc(doc(db, colName, docId))
-      })
-    })
-  };
+    <section id="find" class="section">
+      <div class="section-head">
+        <div>
+          <h2>অনুমোদিত কর্মীদের তালিকা</h2>
+          <p>পেশা, এলাকা, প্রাপ্যতা বা নাম দিয়ে সার্চ করে পছন্দের কর্মীকে সরাসরি কল করুন।</p>
+        </div>
+      </div>
 
-  window.dispatchEvent(new Event("firebase-ready"));
+      <div class="filters">
+        <input id="search" type="search" placeholder="নাম, দক্ষতা বা ফোন দিয়ে খুঁজুন..." aria-label="Search workers" />
+        <select id="category" aria-label="Filter by category">
+          <option value="">সব ক্যাটাগরি</option>
+          <option value="Electrician">ইলেকট্রিশিয়ান (Electrician)</option>
+          <option value="Plumber">প্লাম্বার (Plumber)</option>
+          <option value="Mason">রাজমিস্ত্রি (Mason)</option>
+          <option value="Driver">ড্রাইভার (Driver)</option>
+          <option value="Delivery">ডেলিভারি কর্মী (Delivery)</option>
+          <option value="Cleaner">ক্লিনার / হাউজকিপিং</option>
+          <option value="AC & Fridge">এসি ও ফ্রিজ টেকনিশিয়ান</option>
+        </select>
+        <select id="area" aria-label="Filter by area">
+          <option value="">সব এলাকা</option>
+          <option value="Dhaka">ঢাকা (Dhaka)</option>
+          <option value="Chattogram">চট্টগ্রাম (Chattogram)</option>
+          <option value="Sylhet">সিলেট (Sylhet)</option>
+          <option value="Rajshahi">রাজশাহী (Rajshahi)</option>
+          <option value="Khulna">খুলনা (Khulna)</option>
+          <option value="Barishal">বরিশাল (Barishal)</option>
+          <option value="Rangpur">রংপুর (Rangpur)</option>
+          <option value="Mymensingh">ময়মনসিংহ (Mymensingh)</option>
+        </select>
+        <select id="availability" aria-label="Filter by availability">
+          <option value="">সব প্রাপ্যতা</option>
+          <option value="Available">Available</option>
+          <option value="Busy">Busy</option>
+        </select>
+      </div>
 
-  function setupAdminUI() {
-    const adminSection = document.getElementById("admin");
-    const adminContainer = adminSection || document.body;
+      <div id="workers" class="worker-grid" aria-live="polite"></div>
+      <p id="empty" class="empty-state" hidden>কোনো অনুমোদিত কর্মী পাওয়া যায়নি। ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p>
+    </section>
 
-    if (!document.getElementById("firebase-admin-box")) {
-      const box = document.createElement("div");
-      box.id = "firebase-admin-box";
-      box.style.cssText =
-        "margin-top: 16px; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px;";
-      box.innerHTML = `
-        <div id="fb-login-view">
-          <p style="margin-bottom: 10px; font-weight: 600;">Firebase Admin Login</p>
-          <form id="fb-admin-login-form" style="display: flex; flex-direction: column; gap: 8px; max-width: 360px;">
-            <input type="email" id="fb-admin-email" placeholder="Admin Email" required style="padding: 8px;" />
-            <input type="password" id="fb-admin-password" placeholder="Password" required style="padding: 8px;" />
-            <button type="submit" id="fb-admin-login-btn" style="padding: 8px 14px; cursor: pointer;">Login</button>
+    <section id="join" class="section">
+      <div class="section-head">
+        <div>
+          <h2>কর্মী হিসেবে প্রোফাইল জমা দিন</h2>
+          <p>আপনার তথ্য জমা দিন। অ্যাডমিন যাচাই ও অনুমোদনের পর প্রোফাইলটি মূল তালিকায় প্রকাশ করা হবে।</p>
+        </div>
+      </div>
+
+      <form id="workerForm" class="card form-grid" novalidate>
+        <div class="field">
+          <label for="name">পূর্ণ নাম *</label>
+          <input id="name" name="name" type="text" required placeholder="যেমন: মো. রফিকুল ইসলাম" />
+        </div>
+
+        <div class="field">
+          <label for="categoryInput">কাজের ধরন / দক্ষতা *</label>
+          <select id="categoryInput" name="category" required>
+            <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+            <option value="Electrician">ইলেকট্রিশিয়ান (Electrician)</option>
+            <option value="Plumber">প্লাম্বার (Plumber)</option>
+            <option value="Mason">রাজমিস্ত্রি (Mason)</option>
+            <option value="Driver">ড্রাইভার (Driver)</option>
+            <option value="Delivery">ডেলিভারি কর্মী (Delivery)</option>
+            <option value="Cleaner">ক্লিনার / হাউজকিপিং</option>
+            <option value="AC & Fridge">এসি ও ফ্রিজ টেকনিশিয়ান</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="areaInput">এলাকা / জেলা *</label>
+          <input id="areaInput" name="area" type="text" required placeholder="যেমন: উত্তরা, ঢাকা" />
+        </div>
+
+        <div class="field">
+          <label for="phoneInput">মোবাইল নম্বর *</label>
+          <input id="phoneInput" name="phone" type="tel" required placeholder="01XXXXXXXXX" />
+        </div>
+
+        <div class="field">
+          <label for="dailyInput">দৈনিক রেট (৳)</label>
+          <input id="dailyInput" name="daily" type="number" min="0" step="10" placeholder="যেমন: 800" />
+        </div>
+
+        <div class="field">
+          <label for="hourlyInput">ঘণ্টাপ্রতি রেট (৳)</label>
+          <input id="hourlyInput" name="hourly" type="number" min="0" step="10" placeholder="যেমন: 150" />
+        </div>
+
+        <div class="field">
+          <label for="experienceInput">অভিজ্ঞতা</label>
+          <input id="experienceInput" name="experience" type="text" placeholder="যেমন: ৫ বছর" />
+        </div>
+
+        <div class="field full">
+          <label for="bioInput">কাজের বিবরণ / নোট</label>
+          <textarea id="bioInput" name="bio" rows="3" placeholder="আপনার কাজের অভিজ্ঞতা বা বিশেষত্ব সংক্ষেপে লিখুন..."></textarea>
+        </div>
+
+        <div class="field full form-actions">
+          <button type="submit" class="btn btn-primary">প্রোফাইল জমা দিন</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="admin" class="section">
+      <div class="section-head">
+        <div>
+          <h2>অ্যাডমিন প্যানেল <span class="pill">Firebase Live</span></h2>
+          <p>অপেক্ষমাণ প্রোফাইলগুলো যাচাই করে Approve অথবা Delete করুন।</p>
+        </div>
+      </div>
+
+      <div id="pending" class="card">
+        <div id="firebase-admin-box">
+          <form id="fb-login-form" class="admin-login-form">
+            <input id="fb-admin-email" type="email" required placeholder="Admin Email" />
+            <input id="fb-admin-password" type="password" required placeholder="Admin Password" />
+            <button type="submit" class="btn btn-primary">Admin Login</button>
           </form>
-          <p id="fb-admin-msg" style="margin-top: 8px; font-size: 14px; color: #dc2626;"></p>
-        </div>
-        <div id="fb-panel-view" style="display: none;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-            <span>Logged in as: <strong id="fb-admin-user"></strong></span>
-            <button type="button" id="fb-admin-logout-btn" style="padding: 6px 12px; cursor: pointer;">Sign Out</button>
+
+          <div id="fb-admin-panel" hidden>
+            <div class="admin-toolbar">
+              <span id="fb-admin-status">Logged in</span>
+              <button id="fb-logout-btn" type="button" class="btn btn-outline">Logout</button>
+            </div>
+            <div id="fb-pending-list"></div>
           </div>
-          <div id="fb-pending-list" style="margin-top: 12px;"></div>
         </div>
-      `;
-      adminContainer.appendChild(box);
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      query,
+      where,
+      getDocs,
+      doc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const ADMIN_EMAIL = "anamulrayhan999@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let allApprovedWorkers = [];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    const loginForm = document.getElementById("fb-admin-login-form");
-    const logoutBtn = document.getElementById("fb-admin-logout-btn");
-    const msgEl = document.getElementById("fb-admin-msg");
+    window.firebaseDb = {
+      db,
+      collection(colName) {
+        const colRef = collection(db, colName);
+        return {
+          async add(data) {
+            return await addDoc(colRef, {
+              ...data,
+              createdAt: data.createdAt || serverTimestamp()
+            });
+          },
+          async getWhere(field, op, value) {
+            const q = query(colRef, where(field, op, value));
+            const snap = await getDocs(q);
+            return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          }
+        };
+      },
+      doc(colName, docId) {
+        const docRef = doc(db, colName, docId);
+        return {
+          async update(data) {
+            return await updateDoc(docRef, data);
+          },
+          async delete() {
+            return await deleteDoc(docRef);
+          }
+        };
+      }
+    };
 
-    if (loginForm && !loginForm.dataset.bound) {
-      loginForm.dataset.bound = "true";
-      loginForm.addEventListener("submit", async (e) => {
+    function renderApprovedWorkers() {
+      const listArea = document.getElementById("workers");
+      const countEl = document.getElementById("workerCount");
+      const emptyEl = document.getElementById("empty");
+
+      const searchTerm = (document.getElementById("search")?.value || "").trim().toLowerCase();
+      const selectedCategory = (document.getElementById("category")?.value || "").trim();
+      const selectedArea = (document.getElementById("area")?.value || "").trim().toLowerCase();
+      const selectedAvailability = (document.getElementById("availability")?.value || "").trim();
+
+      if (countEl) {
+        countEl.textContent = String(allApprovedWorkers.length);
+      }
+
+      const filtered = allApprovedWorkers.filter((w) => {
+        const name = String(w.name || "").toLowerCase();
+        const skill = String(w.skill || "").toLowerCase();
+        const area = String(w.area || "").toLowerCase();
+        const phone = String(w.phone || "").toLowerCase();
+        const bio = String(w.bio || "").toLowerCase();
+        const avail = String(w.availability || "Available");
+
+        const matchesSearch =
+          !searchTerm ||
+          name.includes(searchTerm) ||
+          skill.includes(searchTerm) ||
+          area.includes(searchTerm) ||
+          phone.includes(searchTerm) ||
+          bio.includes(searchTerm);
+
+        const matchesCategory = !selectedCategory || String(w.skill || "") === selectedCategory;
+        const matchesArea = !selectedArea || area.includes(selectedArea);
+        const matchesAvail = !selectedAvailability || avail === selectedAvailability;
+
+        return matchesSearch && matchesCategory && matchesArea && matchesAvail;
+      });
+
+      if (!listArea) return;
+
+      if (filtered.length === 0) {
+        listArea.innerHTML = "";
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+
+      if (emptyEl) emptyEl.hidden = true;
+
+      listArea.innerHTML = filtered
+        .map((w) => {
+          const safeName = escapeHtml(w.name);
+          const safeSkill = escapeHtml(w.skill || "General");
+          const safeArea = escapeHtml(w.area || "Bangladesh");
+          const safeExp = escapeHtml(w.experience || "N/A");
+          const safePhone = escapeHtml(w.phone);
+          const safeBio = escapeHtml(w.bio || "");
+          const safeAvail = escapeHtml(w.availability || "Available");
+          const daily = Number(w.dailyRate || 0);
+          const hourly = Number(w.hourlyRate || 0);
+
+          return `
+            <article class="worker-card">
+              <div class="worker-top">
+                <strong>${safeName}</strong>
+                <span class="pill">${safeAvail}</span>
+              </div>
+              <div class="worker-meta">${safeSkill} • ${safeArea}</div>
+              <small>অভিজ্ঞতা: ${safeExp} | ৳ ${daily}/দিন · ৳ ${hourly}/ঘণ্টা</small>
+              ${safeBio ? `<p class="worker-bio">${safeBio}</p>` : ""}
+              <div class="worker-actions">
+                <a class="btn btn-outline" href="tel:${safePhone}">Call ${safePhone}</a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadApprovedWorkers() {
+      try {
+        const q = query(collection(db, "workers"), where("status", "==", "approved"));
+        const snap = await getDocs(q);
+        allApprovedWorkers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderApprovedWorkers();
+      } catch (err) {
+        console.error("Failed to load approved workers:", err);
+      }
+    }
+
+    async function loadPendingWorkers() {
+      const pendingList = document.getElementById("fb-pending-list");
+      if (!pendingList) return;
+
+      pendingList.innerHTML = "<p>Loading pending profiles...</p>";
+
+      try {
+        const q = query(collection(db, "workers"), where("status", "==", "pending"));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          pendingList.innerHTML = "<p>কোনো অপেক্ষমাণ প্রোফাইল নেই।</p>";
+          return;
+        }
+
+        pendingList.innerHTML = "";
+
+        snap.forEach((docSnap) => {
+          const w = docSnap.data();
+          const docId = docSnap.id;
+
+          const item = document.createElement("div");
+          item.className = "pending-item";
+
+          const info = document.createElement("div");
+          info.innerHTML = `
+            <strong>${escapeHtml(w.name)}</strong> — ${escapeHtml(w.skill || "")} • ${escapeHtml(w.area || "")}<br/>
+            <small>ফোন: ${escapeHtml(w.phone || "")} | অভিজ্ঞতা: ${escapeHtml(w.experience || "")} | ৳ ${Number(w.dailyRate || 0)}/দিন · ৳ ${Number(w.hourlyRate || 0)}/ঘণ্টা</small>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "pending-actions";
+
+          const approveBtn = document.createElement("button");
+          approveBtn.type = "button";
+          approveBtn.className = "btn btn-primary";
+          approveBtn.textContent = "Approve";
+          approveBtn.addEventListener("click", async () => {
+            approveBtn.disabled = true;
+            try {
+              await updateDoc(doc(db, "workers", docId), {
+                status: "approved",
+                approvedAt: serverTimestamp()
+              });
+              await loadPendingWorkers();
+              await loadApprovedWorkers();
+            } catch (err) {
+              console.error("Approve failed:", err);
+              alert("অনুমোদন করতে সমস্যা হয়েছে।");
+              approveBtn.disabled = false;
+            }
+          });
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "btn btn-outline";
+          deleteBtn.textContent = "Delete";
+          deleteBtn.addEventListener("click", async () => {
+            deleteBtn.disabled = true;
+            try {
+              await deleteDoc(doc(db, "workers", docId));
+              await loadPendingWorkers();
+            } catch (err) {
+              console.error("Delete failed:", err);
+              alert("মুছে ফেলতে সমস্যা হয়েছে।");
+              deleteBtn.disabled = false;
+            }
+          });
+
+          actions.appendChild(approveBtn);
+          actions.appendChild(deleteBtn);
+          item.appendChild(info);
+          item.appendChild(actions);
+          pendingList.appendChild(item);
+        });
+      } catch (err) {
+        console.error("Failed to load pending workers:", err);
+        pendingList.innerHTML = "<p>অপেক্ষমাণ তালিকা লোড করতে সমস্যা হয়েছে।</p>";
+      }
+    }
+
+    function setupWorkerForm() {
+      const form = document.getElementById("workerForm");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (msgEl) msgEl.textContent = "";
-        const email = document.getElementById("fb-admin-email").value.trim();
-        const password = document.getElementById("fb-admin-password").value;
-        const btn = document.getElementById("fb-admin-login-btn");
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = "Logging in...";
-        }
-        try {
-          await signInWithEmailAndPassword(auth, email, password);
-          loginForm.reset();
-        } catch (err) {
-          console.error("Login error:", err);
-          if (msgEl) {
-            msgEl.textContent = "লগইন ব্যর্থ হয়েছে। ইমেইল ও পাসওয়ার্ড যাচাই করুন।";
-          }
-        } finally {
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = "Login";
-          }
-        }
-      });
-    }
+        e.stopImmediatePropagation();
 
-    if (logoutBtn && !logoutBtn.dataset.bound) {
-      logoutBtn.dataset.bound = "true";
-      logoutBtn.addEventListener("click", async () => {
-        await signOut(auth);
-      });
-    }
-  }
-
-  function setupWorkerForm() {
-    const form = document.getElementById("workerForm");
-    if (!form || form.dataset.fbBound) return;
-    form.dataset.fbBound = "true";
-
-    form.addEventListener(
-      "submit",
-      async (e) => {
         const formData = new FormData(form);
         const name = (formData.get("name") || "").toString().trim();
         const skill = (formData.get("category") || "").toString().trim();
         const area = (formData.get("area") || "").toString().trim();
-        const dailyRate = Number(formData.get("daily") || 0);
-        const hourlyRate = Number(formData.get("hourly") || 0);
+        const dailyRate = Math.max(0, Number(formData.get("daily") || 0));
+        const hourlyRate = Math.max(0, Number(formData.get("hourly") || 0));
         const phone = (formData.get("phone") || "").toString().trim();
         const experience = (formData.get("experience") || "").toString().trim();
         const bio = (formData.get("bio") || "").toString().trim();
-        if (!name || !phone) return;
 
-        e.preventDefault();
-        e.stopImmediatePropagation();
+        if (!name || !phone || !skill || !area) {
+          alert("অনুগ্রহ করে নাম, কাজের ধরন, এলাকা এবং মোবাইল নম্বর দিন।");
+          return;
+        }
 
         try {
           await addDoc(collection(db, "workers"), {
@@ -198,109 +486,78 @@
           console.error("Submit error:", err);
           alert("প্রোফাইল জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
         }
-      },
-      true
-    );
-  }
-
-  async function loadApprovedWorkers() {
-    const q = query(collection(db, "workers"), where("status", "==", "approved"));
-    const snap = await getDocs(q);
-    const approved = [];
-    snap.forEach((d) => approved.push({ id: d.id, ...d.data() }));
-
-    const listArea = document.getElementById("workers");
-    const countEl = document.getElementById("workerCount");
-    const emptyEl = document.getElementById("empty");
-
-    if (countEl) countEl.textContent = String(approved.length);
-    if (!listArea) return;
-
-    if (approved.length === 0) {
-      listArea.innerHTML = "";
-      if (emptyEl) emptyEl.hidden = false;
-      return;
+      }, true);
     }
 
-    if (emptyEl) emptyEl.hidden = true;
-    listArea.innerHTML = approved
-      .map(
-        (w) => `
-          <div class="worker-card" style="border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 10px;">
-            <strong>${w.name}</strong> — ${w.skill || ""} • ${w.area || ""}<br/>
-            <small>অভিজ্ঞতা: ${w.experience || ""} | ৳${w.dailyRate || 0}/দিন · ৳${w.hourlyRate || 0}/ঘণ্টা</small><br/>
-            <span>Call ${w.phone}</span>
-          </div>
-        `
-      )
-      .join("");
-  }
+    function setupAdminUI() {
+      const loginForm = document.getElementById("fb-login-form");
+      const panel = document.getElementById("fb-admin-panel");
+      const statusEl = document.getElementById("fb-admin-status");
+      const logoutBtn = document.getElementById("fb-logout-btn");
 
-  async function loadPendingWorkers() {
-    const pendingList = document.getElementById("fb-pending-list");
-    if (!pendingList) return;
-    pendingList.innerHTML = "<p>Loading pending profiles...</p>";
+      if (loginForm) {
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = (document.getElementById("fb-admin-email")?.value || "").trim();
+          const password = document.getElementById("fb-admin-password")?.value || "";
 
-    const q = query(collection(db, "workers"), where("status", "==", "pending"));
-    const snap = await getDocs(q);
+          try {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            if (cred.user.email !== ADMIN_EMAIL) {
+              await signOut(auth);
+              alert("এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে অনুমোদিত নয়।");
+            }
+          } catch (err) {
+            console.error("Login error:", err);
+            alert("লগইন ব্যর্থ হয়েছে। সঠিক ইমেইল ও পাসওয়ার্ড দিন।");
+          }
+        });
+      }
 
-    if (snap.empty) {
-      pendingList.innerHTML = "<p>কোনো অপেক্ষমাণ প্রোফাইল নেই।</p>";
-      return;
-    }
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", async () => {
+          try {
+            await signOut(auth);
+          } catch (err) {
+            console.error("Logout error:", err);
+          }
+        });
+      }
 
-    pendingList.innerHTML = "";
-    snap.forEach((docSnap) => {
-      const w = docSnap.data();
-      const item = document.createElement("div");
-      item.style.cssText =
-        "border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; margin-bottom: 8px;";
-      item.innerHTML = `
-        <strong>${w.name}</strong> (${w.phone}) — ${w.skill || ""} • ${w.area || ""}<br/>
-        <div style="margin-top: 8px; display: flex; gap: 8px;">
-          <button type="button" data-approve="${docSnap.id}">Approve</button>
-          <button type="button" data-delete="${docSnap.id}">Delete</button>
-        </div>
-      `;
-      pendingList.appendChild(item);
-    });
-
-    pendingList.querySelectorAll("[data-approve]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        await updateDoc(doc(db, "workers", btn.dataset.approve), { status: "approved" });
-        await loadPendingWorkers();
-        await loadApprovedWorkers();
+      onAuthStateChanged(auth, async (user) => {
+        if (user && user.email === ADMIN_EMAIL) {
+          if (loginForm) loginForm.hidden = true;
+          if (panel) panel.hidden = false;
+          if (statusEl) statusEl.textContent = `Admin: ${user.email}`;
+          await loadPendingWorkers();
+        } else {
+          if (user && user.email !== ADMIN_EMAIL) {
+            await signOut(auth);
+          }
+          if (loginForm) loginForm.hidden = false;
+          if (panel) panel.hidden = true;
+          const pendingList = document.getElementById("fb-pending-list");
+          if (pendingList) pendingList.innerHTML = "";
+        }
       });
-    });
-
-    pendingList.querySelectorAll("[data-delete]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        await deleteDoc(doc(db, "workers", btn.dataset.delete));
-        await loadPendingWorkers();
-      });
-    });
-  }
-
-  onAuthStateChanged(auth, async (user) => {
-    const loginView = document.getElementById("fb-login-view");
-    const panelView = document.getElementById("fb-panel-view");
-    const userLabel = document.getElementById("fb-admin-user");
-
-    if (user && user.email === ADMIN_EMAIL) {
-      if (loginView) loginView.style.display = "none";
-      if (panelView) panelView.style.display = "block";
-      if (userLabel) userLabel.textContent = user.email;
-      await loadPendingWorkers();
-    } else {
-      if (user) await signOut(auth);
-      if (loginView) loginView.style.display = "block";
-      if (panelView) panelView.style.display = "none";
     }
-  });
 
-  setupAdminUI();
-  setupWorkerForm();
-  loadApprovedWorkers();
-</script>
+    function setupFilters() {
+      ["search", "category", "area", "availability"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", renderApprovedWorkers);
+          el.addEventListener("change", renderApprovedWorkers);
+        }
+      });
+    }
+
+    setupFilters();
+    setupWorkerForm();
+    setupAdminUI();
+    loadApprovedWorkers();
+
+    window.dispatchEvent(new CustomEvent("firebase-ready", { detail: { db, auth } }));
+  </script>
 </body>
 </html>
