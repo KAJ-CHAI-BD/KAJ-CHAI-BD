@@ -279,7 +279,7 @@ if (joinForm) {
         experience,
         dailyRate,
         note,
-        photoUrl,
+        photourl,
         status: "pending",
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
