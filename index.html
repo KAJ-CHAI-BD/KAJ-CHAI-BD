@@ -396,11 +396,13 @@ const safePhoto = w.photoUrl ? escapeHtml(w.photoUrl) : "";
           const item = document.createElement("div");
           item.className = "pending-item";
 
-          const info = document.createElement("div");
-          info.innerHTML = `
-            <strong>${escapeHtml(w.name)}</strong> — ${escapeHtml(w.skill || "")} • ${escapeHtml(w.area || "")}<br/>
-            <small>ফোন: ${escapeHtml(w.phone || "")} | অভিজ্ঞতা: ${escapeHtml(w.experience || "")} | ৳ ${Number(w.dailyRate || 0)}/দিন · ৳ ${Number(w.hourlyRate || 0)}/ঘণ্টা</small>
-          `;
+        const safePhoto = w.photoUrl ? escapeHtml(w.photoUrl) : "";
+const info = document.createElement("div");
+info.innerHTML = `
+  ${safePhoto ? `<img src="${safePhoto}" alt="${escapeHtml(w.name)}" style="width:48px; height:48px; border-radius:50%; object-fit:cover; margin-bottom:6px; display:block;" />` : ""}
+  <strong>${escapeHtml(w.name)}</strong> — ${escapeHtml(w.skill || "")} • ${escapeHtml(w.area || "")}<br/>
+  <small>ফোন: ${escapeHtml(w.phone || "")} | অভিজ্ঞতা: ${escapeHtml(w.experience || "")} | ৳ ${Number(w.dailyRate || 0)}/দিন · ৳ ${Number(w.hourlyRate || 0)}/ঘণ্টা</small>
+`;
 
           const actions = document.createElement("div");
           actions.className = "pending-actions";
