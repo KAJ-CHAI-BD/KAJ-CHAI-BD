@@ -130,7 +130,15 @@
             <option value="AC & Fridge">এসি ও ফ্রিজ টেকনিশিয়ান</option>
           </select>
         </div>
-
+<div class="field full">
+  <label for="workerPhoto">প্রোফাইল ছবি (ঐচ্ছিক)</label>
+  <input type="file" id="workerPhoto" name="workerPhoto" accept="image/*" />
+  <img
+    id="workerPhotoPreview"
+    alt="Worker photo preview"
+    style="display:none; width:72px; height:72px; border-radius:50%; object-fit:cover; margin-top:8px;"
+  />
+</div>
         <div class="field">
           <label for="areaInput">এলাকা / জেলা *</label>
           <input id="areaInput" name="area" type="text" required placeholder="যেমন: উত্তরা, ঢাকা" />
