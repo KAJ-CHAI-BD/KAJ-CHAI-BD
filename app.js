@@ -204,3 +204,96 @@ if (window.firebaseAuth && typeof window.firebaseAuth.onAuthStateChanged === "fu
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+// --- Cloudinary Photo Upload for KAJ CHAI BD (Line 207 onwards) ---
+const CLOUDINARY_CLOUD_NAME = "flndwdox";
+const CLOUDINARY_UPLOAD_PRESET = "KAJ-CHAI-BD";
+
+const workerPhotoInput = $("#workerPhoto");
+const workerPhotoPreview = $("#workerPhotoPreview");
+
+if (workerPhotoInput && workerPhotoPreview) {
+  workerPhotoInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      workerPhotoPreview.src = "";
+      workerPhotoPreview.style.display = "none";
+      return;
+    }
+    workerPhotoPreview.src = URL.createObjectURL(file);
+    workerPhotoPreview.style.display = "block";
+  });
+}
+
+async function uploadWorkerPhoto(file) {
+  if (!file) return "";
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+    {
+      method: "POST",
+      body: formData
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error("ছবি আপলোড করা যায়নি। Preset Unsigned কিনা যাচাই করুন।");
+  }
+
+  const data = await res.json();
+  return data.secure_url || "";
+}
+
+const joinForm = $("#joinForm") || $("#workerForm") || $("#submit form");
+if (joinForm) {
+  joinForm.addEventListener("submit", async (e) => {
+    const db = window.firebaseDb;
+    if (!db) return;
+
+    e.preventDefault();
+    const submitBtn = joinForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const file = workerPhotoInput?.files?.[0] || null;
+      const photoUrl = file ? await uploadWorkerPhoto(file) : "";
+
+      const name = ($(`#name`, joinForm)?.value || $("#name")?.value || "").trim();
+      const category = ($(`#category`, joinForm)?.value || "").trim();
+      const area = ($(`#area`, joinForm)?.value || "").trim();
+      const phone = ($(`#phone`, joinForm)?.value || $("#phone")?.value || "").trim();
+      const availability = ($(`#availability`, joinForm)?.value || "Available").trim();
+      const experience = ($(`#experience`, joinForm)?.value || "").trim();
+      const dailyRate = ($(`#dailyRate`, joinForm)?.value || "").trim();
+      const note = ($(`#note`, joinForm)?.value || "").trim();
+
+      await db.collection("workers").add({
+        name,
+        category,
+        area,
+        phone,
+        availability,
+        experience,
+        dailyRate,
+        note,
+        photoUrl,
+        status: "pending",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      joinForm.reset();
+      if (workerPhotoPreview) {
+        workerPhotoPreview.src = "";
+        workerPhotoPreview.style.display = "none";
+      }
+      toast("প্রোফাইল ও ছবি সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।");
+    } catch (err) {
+      toast(err?.message || "প্রোফাইল জমা দিতে সমস্যা হয়েছে।");
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
