@@ -342,11 +342,11 @@
           const safeAvail = escapeHtml(w.availability || "Available");
           const daily = Number(w.dailyRate || 0);
           const hourly = Number(w.hourlyRate || 0);
-
+const safePhoto = w.photoUrl ? escapeHtml(w.photoUrl) : "";
           return `
             <article class="worker-card">
               <div class="worker-top">
-                <strong>${safeName}</strong>
+            ${safePhoto ? `<img src="${safePhoto}" alt="${safeName}" style="width:56px; height:56px; border-radius:50%; object-fit:cover; margin-bottom:8px;" />` : ""}    <strong>${safeName}</strong>
                 <span class="pill">${safeAvail}</span>
               </div>
               <div class="worker-meta">${safeSkill} • ${safeArea}</div>
