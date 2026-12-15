@@ -475,7 +475,11 @@
           alert("অনুগ্রহ করে নাম, কাজের ধরন, এলাকা এবং মোবাইল নম্বর দিন।");
           return;
         }
-
+const file = document.getElementById("workerPhoto")?.files?.[0] || null;
+const photoUrl =
+  file && typeof window.uploadWorkerPhoto === "function"
+    ? await window.uploadWorkerPhoto(file)
+    : "";
         try {
           await addDoc(collection(db, "workers"), {
             name,
@@ -485,9 +489,9 @@
             hourlyRate,
             phone,
             experience,
-            bio,
-            availability: "Available",
-            status: "pending",
+   bio,
+    photoUrl,
+    availability: "Available",
             createdAt: serverTimestamp()
           });
           alert("আপনার প্রোফাইল জমা হয়েছে। Admin অনুমোদনের পর তালিকায় দেখা যাবে।");
