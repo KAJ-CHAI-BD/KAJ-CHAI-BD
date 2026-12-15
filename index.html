@@ -496,6 +496,11 @@ const photoUrl =
           });
           alert("আপনার প্রোফাইল জমা হয়েছে। Admin অনুমোদনের পর তালিকায় দেখা যাবে।");
           form.reset();
+          const preview = document.getElementById("workerPhotoPreview");
+if (preview) {
+  preview.src = "";
+  preview.style.display = "none";
+}
         } catch (err) {
           console.error("Submit error:", err);
           alert("প্রোফাইল জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
